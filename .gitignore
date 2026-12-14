@@ -1,0 +1,4 @@
+# Developer-only files stay on the Mac: the test kit (scripts, test audio, notes) and old versions (git keeps those).
+.DS_Store
+tests/
+versions/

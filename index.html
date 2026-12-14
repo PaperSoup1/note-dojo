@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B4l9x0Jz2SLaOEVVSJLjFjHUJhY6GSoITIAw9A4loA4='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DiHKbPoNziLK2J01OSsezUbthcrgdk1xXZrvk/1775A='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Note Dojo</title>
+<meta name="claude:search" content="Note Dojo: piano note-reading trainer. Play, name, place and sight-read notes on the treble and bass staff with a MIDI piano, the microphone or taps; tune the mic to your own piano; levels, real tunes, a per-note progress map and save codes.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="Note Dojo">
@@ -361,6 +362,42 @@ g.hint .kw,g.hint .kb{fill:var(--hl);animation:glow .9s ease-in-out infinite alt
 .toast.act::after{content:' ›';opacity:.7}
 .snums b{display:block;font:700 34px/1 var(--serif);font-variant-numeric:tabular-nums}
 .snums span{font-size:13px;color:var(--mute)}
+/* tune to my piano: a small keyboard with the key to play, a level meter, one line of feedback */
+#ovTune .modal{max-width:560px}
+#tuneBody:focus{outline:none}
+.tstep{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.02em}
+.thead{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin-top:8px}
+.tkey{font:700 46px/1 var(--serif);letter-spacing:-.02em}
+.thead small{font:600 18px/1.2 var(--sans);color:var(--mute)}
+.tkb{margin:14px 0 4px;background:var(--ebony);border-radius:10px;padding:0 4px 4px}
+.tkb svg{display:block;width:100%;height:auto}
+.tkb .kw{stroke-width:.7}
+.tkb .tgt{fill:var(--hl);animation:glow .9s ease-in-out infinite alternate}
+.tkb .got.kw{fill:#8edbb2}.tkb .got.kb{fill:#0d8749}
+.tkb .skp.kw{fill:#cfcbc1}.tkb .skp.kb{fill:#4a4a50}
+.tkb .heard.kw{fill:#c6d8ff}.tkb .heard.kb{fill:#2b58c8}
+.tkb .tfelt{fill:var(--felt)}.tkb .tmc{fill:var(--felt);opacity:.75}.tkb .tmark{fill:var(--hl)}
+.tmeter{position:relative;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin:12px 0 0}
+.tmeter i{display:block;height:100%;width:0;background:var(--ok);transition:width .06s linear}
+.tmeter b{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--ink);opacity:.4}
+.tmsg{min-height:46px;margin:10px 0 0;font-weight:600;line-height:1.35;display:flex;align-items:center}
+.tmsg.ok{color:var(--ok)}.tmsg.bad{color:var(--bad)}
+.tlist{margin:12px 0 4px;padding-left:20px;color:var(--mute)}
+.tlist li{margin:4px 0}
+.fnote.err{color:var(--bad)}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 2px}
+.tchips span{border:1px solid var(--rule);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:600;color:var(--mute)}
+.tchips .ok{border-color:color-mix(in srgb,var(--ok) 50%,var(--rule));color:var(--ok)}
+.tsum p{margin:10px 0 0}
+.ttry{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);color:var(--mute);font-size:15px}
+.ttry b{font:700 40px/1 var(--serif);color:var(--ink);min-width:2.6em;text-align:right}
+.ttry b.pop{animation:lpop .4s var(--spring)}
+.tprog{height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin-top:18px}
+.tprog i{display:block;height:100%;width:0;background:var(--ink);animation:tfill 1.6s linear forwards}
+@keyframes tfill{to{width:100%}}
+.tbtns{display:flex;gap:6px;flex:none}
+.sens output{flex:none;min-width:2.6em;text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.sens+.odesc{margin:-6px 2px 4px}
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;max-width:min(92vw,520px);box-shadow:0 10px 30px -10px rgb(0 0 0/.5)}
 @media(min-width:861px){#v-practice.on{min-height:100%;display:flex;align-items:center}#v-practice .wrap{width:100%}}
 @media(max-width:860px){.prac{grid-template-rows:none;grid-template-columns:minmax(0,1fr);grid-template-areas:"bar" "prompt" "card" "answer" "how";gap:12px}.promptbox{align-self:auto}.learn{grid-template-columns:minmax(0,1fr)}.pstaves,.prow{grid-template-columns:minmax(0,1fr)}.wrap{padding-top:14px}.keys{display:none}}
@@ -368,7 +405,7 @@ g.hint .kw,g.hint .kb{fill:var(--hl);animation:glow .9s ease-in-out infinite alt
 @media(max-height:560px){#kbs{height:72px}#staff{max-height:52vh}}
 /* phone turned sideways (say, on the music stand): card on the left, the rest on the right, so the note never hides behind the keys */
 @media(max-height:500px) and (min-width:600px){.wrap{padding-top:10px;padding-bottom:14px}.prac{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"card bar" "card prompt" "card answer" "card how";gap:8px 18px}.promptbox{align-self:auto}.promptbox h1{font-size:24px}.promptbox p{font-size:13px;margin-top:2px}.sum{display:none}.letters button{height:46px;font-size:20px}.acts{margin-top:8px}.fb{min-height:40px;padding-bottom:10px}.cardwrap,.learn>div:first-child{position:sticky;top:10px;z-index:1}.learn{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.learn .cardtop>span:first-child{display:none}.learn .cardtop{justify-content:flex-end;padding-top:8px}#gstaff{max-height:max(140px,calc(100dvh - 225px))}.lbig{font-size:44px}.pstaves,.prow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}g.hint .kw,g.hint .kb{animation:none}.cheer,.stars span{animation:none!important;opacity:1;transform:translateX(-50%)}.stars span{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}g.hint .kw,g.hint .kb,.tkb .tgt{animation:none}.cheer,.stars span{animation:none!important;opacity:1;transform:translateX(-50%)}.stars span{transform:none}}
 </style>
 </head>
 <body>
@@ -471,7 +508,9 @@ g.hint .kw,g.hint .kb{fill:var(--hl);animation:glow .9s ease-in-out infinite alt
         <h3>Your piano</h3>
         <div class="inrow" id="midiRow"><div><b>Digital piano (MIDI)</b><p id="midiSt">Not connected</p></div><button class="btn" id="midiBtn">Connect</button></div>
         <div class="inrow"><div><b>Microphone</b><p id="micSt">Off. Use this for an acoustic piano.</p></div><button class="btn" id="micBtn">Turn on</button></div>
-        <label class="sens" for="sens"><span>Mic sensitivity</span><input type="range" id="sens" min="0.5" max="3" step="0.1"></label>
+        <div class="inrow" id="tuneRow" hidden><div><b>Tune to my piano</b><p id="tuneSt"></p></div><span class="tbtns"><button class="btn ghost" id="tuneReset" hidden>Reset</button><button class="btn" id="tuneBtn">Tune</button></span></div>
+        <label class="sens" for="sens"><span>Mic sensitivity</span><input type="range" id="sens" min="0.5" max="3" step="0.1" aria-describedby="sensHint"><output id="sensOut" aria-hidden="true"></output></label>
+        <p class="odesc" id="sensHint">Turn it up if soft notes are missed, down if it hears notes you didn't play.</p>
         <p class="fnote" id="midiNote" hidden>Digital piano? The microphone hears it too. Plugging in a MIDI cable needs Chrome or Edge on a computer.</p>
         <p class="fnote" id="frameNote" hidden></p>
       </section>
@@ -518,15 +557,27 @@ g.hint .kw,g.hint .kb{fill:var(--hl);animation:glow .9s ease-in-out infinite alt
   </div>
 </div>
 
+<div class="ov" id="ovTune" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tuneTitle" id="tuneBody" tabindex="-1"></div>
+</div>
+
 <div class="toast" id="toast" hidden></div>
 
 <script>
 {
 const GL = /* music glyphs: Bravura (SIL Open Font License 1.1) */ {"gClef":"M376 415l25 -145c3 -18 3 -18 29 -18c147 0 241 -113 241 -241c0 -113 -67 -198 -168 -238c-14 -6 -15 -5 -13 -17c11 -62 29 -157 29 -214c0 -170 -130 -200 -197 -200c-151 0 -190 98 -190 163c0 62 40 115 107 115c61 0 96 -47 96 -102c0 -58 -36 -85 -67 -94 c-23 -7 -32 -10 -32 -17c0 -13 26 -29 80 -29c59 0 159 18 159 166c0 47 -15 134 -27 201c-2 12 -4 11 -15 9c-20 -4 -46 -6 -69 -6c-245 0 -364 165 -364 339c0 202 153 345 297 464c12 10 11 12 9 24c-7 41 -14 106 -14 164c0 104 24 229 98 311c20 22 51 48 65 48 c11 0 37 -28 52 -50c41 -60 65 -146 65 -233c0 -153 -82 -280 -190 -381c-6 -6 -8 -7 -6 -19zM470 943c-61 0 -133 -96 -133 -252c0 -32 2 -66 6 -92c2 -13 6 -14 13 -8c79 69 174 159 174 270c0 55 -27 82 -60 82zM361 262l-21 128c-2 11 -4 12 -14 4 c-47 -38 -93 -75 -153 -142c-83 -94 -93 -173 -93 -232c0 -139 113 -236 288 -236c20 0 40 2 56 5c15 3 16 3 14 14l-50 298c-2 11 -4 12 -20 8c-61 -17 -100 -60 -100 -117c0 -46 30 -89 72 -107c7 -3 15 -6 15 -13c0 -6 -4 -11 -12 -11c-7 0 -19 3 -27 6 c-68 23 -115 87 -115 177c0 85 57 164 145 194c18 6 18 5 15 24zM430 103l49 -285c2 -12 4 -12 16 -6c56 28 94 79 94 142c0 88 -67 156 -148 163c-12 1 -13 -2 -11 -14z","fClef":"M252 262c173 0 279 -116 279 -290c0 -304 -260 -482 -506 -602c-6 -3 -12 -5 -17 -5c-9 0 -13 6 -13 12c0 8 6 13 15 18c233 133 371 289 371 568c0 157 -46 261 -152 261c-102 0 -162 -73 -162 -113c0 -10 3 -18 16 -18s23 7 50 7c49 0 96 -40 96 -104 c0 -62 -43 -106 -106 -106c-81 0 -123 69 -123 149c0 96 78 223 252 223zM629 180c31 0 55 -24 55 -55s-24 -55 -55 -55s-55 24 -55 55s24 55 55 55zM630 -71c31 0 54 -23 54 -54s-23 -54 -54 -54s-54 23 -54 54s23 54 54 54z","whole":"M216 125c93 0 206 -52 206 -123c0 -70 -52 -127 -216 -127c-149 0 -206 60 -206 127c0 68 83 123 216 123zM111 63c-2 -8 -3 -16 -3 -24c0 -32 15 -66 35 -89c21 -28 58 -52 94 -52c10 0 21 1 31 4c33 8 46 36 46 67c0 60 -55 134 -124 134c-31 0 -68 -5 -79 -40z","sharp":"M237 118l-26 -10c-8 -3 -13 -22 -13 -29v-93c0 -12 7 -18 13 -18l26 10c2 1 3 1 5 1c4 0 7 -3 7 -8v-71c0 -6 -5 -14 -12 -17c0 0 -21 -8 -28 -11s-11 -15 -11 -23v-142c0 -6 -6 -11 -17 -11c-7 0 -13 5 -13 11v125c0 6 -5 18 -14 18l-2 -1h-1l-61 -25 c-5 -2 -10 -9 -10 -22v-139c0 -6 -7 -11 -17 -11c-7 0 -13 5 -13 11v123c0 5 -5 16 -12 16c-1 0 -2 0 -3 -1c-9 -3 -23 -9 -24 -9l-2 -1c-6 0 -9 3 -9 9v71c0 6 5 14 12 16c0 0 21 9 27 11c6 3 11 12 11 23v99c0 8 -6 18 -14 18l-1 -1c-8 -4 -23 -10 -24 -10l-2 -1 c-6 0 -9 3 -9 9v71c0 6 5 14 12 16c0 0 20 8 26 11s12 13 12 27v135c0 6 6 11 16 11c7 0 14 -5 14 -11v-120c0 -8 3 -20 12 -20c17 4 51 18 63 25c9 6 12 19 13 29v130c0 6 6 11 16 11c8 0 14 -5 14 -11v-122c0 -8 7 -13 14 -13c5 1 25 9 25 9c2 1 3 1 5 1c4 0 7 -3 7 -8 v-71c0 -6 -5 -14 -12 -17zM168 -45c2 9 4 37 4 64s-2 52 -4 57c-2 4 -8 6 -15 6c-25 0 -71 -21 -73 -38c-2 -8 -3 -43 -3 -74c0 -24 1 -46 3 -50c1 -3 6 -5 12 -5c23 0 70 20 76 40z","flat":"M12 -170c-8 10 -12 581 -12 581c1 18 17 28 31 28c10 0 19 -6 19 -17c0 -20 -6 -260 -7 -282c0 -7 4 -14 11 -17c2 -1 3 -1 5 -1c5 0 16 9 22 14c14 9 38 17 55 17c46 -3 90 -39 90 -96c0 -46 -31 -107 -120 -169c-25 -17 -49 -44 -79 -61c0 0 -3 -2 -6 -2s-6 1 -9 5z M47 -81c0 -5 2 -15 11 -15c3 0 6 1 10 3c43 27 89 81 89 135c0 25 -12 58 -41 58c-23 0 -63 -29 -70 -49c-1 -4 -2 -16 -2 -32c0 -40 3 -100 3 -100z","natural":"M141 181l15 5c1 1 3 1 4 1c4 0 8 -3 8 -8v-502c0 -7 -6 -12 -12 -12h-13c-7 0 -12 5 -12 12v149c0 8 -7 11 -17 11c-29 0 -85 -24 -99 -30c-1 -1 -3 -1 -4 -1l-2 -1c-6 0 -9 3 -9 9v515c0 7 5 12 12 12h13c6 0 12 -5 12 -12v-167c0 -4 4 -5 10 -5c26 0 90 23 90 23 c1 0 2 1 4 1zM37 39v-103c0 -4 5 -6 12 -6c25 0 82 23 82 41v103c0 4 -3 5 -9 5c-24 0 -85 -26 -85 -40z","black":"M97 -125c-54 0 -97 31 -97 83c0 86 88 167 198 167c57 0 97 -32 97 -83c0 -85 -109 -167 -198 -167z","half":"M97 -125c-55 0 -97 30 -97 83c0 52 47 167 196 167c58 0 99 -32 99 -83c0 -33 -33 -167 -198 -167zM75 -87c48 0 189 88 189 131c0 7 -3 13 -6 19c-7 12 -18 21 -37 21c-47 0 -192 -79 -192 -128c0 -7 3 -14 6 -20c7 -12 19 -23 40 -23z","flagU":"M238 -790c-5 -17 -22 -23 -28 -19s-16 13 -16 29c0 4 1 9 3 15c17 45 24 92 24 137c0 59 -9 116 -24 150c-36 85 -131 221 -197 233v239c0 12 8 15 19 15c10 0 18 -6 21 -22c16 -96 58 -182 109 -261c63 -100 115 -218 115 -343c0 -78 -26 -173 -26 -173z","flagD":"M240 760c-10 29 7 48 22 48c7 0 13 -4 16 -15c8 -32 28 -103 28 -181c0 -125 -61 -244 -124 -343c-51 -79 -125 -166 -142 -261c-2 -16 -15 -22 -24 -22c-8 0 -16 5 -16 15v235c134 45 184 126 221 210c15 34 40 118 40 177c0 45 -7 95 -21 137z","dot":"M100 0c0 -28 -22 -50 -50 -50s-50 22 -50 50s22 50 50 50s50 -22 50 -50z","ts2":"M421 -91c-16 -155 -93 -159 -136 -159c-89 0 -104 54 -144 54c-59 0 -71 -61 -93 -61c-15 0 -26 21 -26 34l1 3c17 65 56 114 111 149c72 44 147 113 147 204c0 29 -1 96 -90 96c-59 0 -77 -24 -79 -38c0 -20 69 -23 69 -83c0 -25 -9 -88 -70 -88c-36 0 -67 24 -82 55 c-6 15 -9 29 -9 43c0 27 11 52 28 73c49 57 111 63 181 63c93 0 197 -46 197 -152c0 -83 -63 -112 -133 -131c-22 -6 -107 -36 -129 -72c11 4 24 6 37 6c41 0 88 -16 108 -24c10 -5 17 -6 30 -11c7 -2 12 -3 17 -3c21 0 29 19 39 44l1 1c2 7 5 11 13 11c7 0 12 -2 12 -14z ","ts3":"M213 248c42 -3 167 -30 167 -122c0 -46 -21 -72 -61 -91c-9 -5 -20 -6 -31 -9c-3 -1 -4 -5 -4 -9c0 -2 0 -3 1 -5c2 -4 5 -4 10 -5l33 -9l21 -12c10 -6 18 -13 24 -21c19 -22 26 -41 28 -70v-7c0 -88 -102 -139 -201 -139h-9c-98 2 -169 32 -171 110c0 22 5 46 22 61 c12 13 31 23 48 26c4 1 7 1 11 1c43 0 72 -30 72 -72c-1 -29 -23 -44 -23 -66v-5c1 -15 20 -15 28 -16c1 0 5 -1 9 -1c22 0 76 12 76 118c0 13 -9 91 -124 91c-8 0 -25 0 -25 12c0 11 14 16 24 17c63 3 122 32 122 106v7c0 24 -8 77 -93 77c-9 0 -40 -8 -42 -25v-4 c0 -14 15 -12 20 -14s30 -4 33 -41v-8c0 -33 -22 -65 -66 -65h-5c-62 4 -81 48 -81 81c0 53 86 110 172 110h4l7 -1h4z","ts4":"M362 -74h73c11 0 15 -7 15 -19s-5 -19 -15 -19h-73v-59c0 -32 21 -38 31 -38s22 -6 22 -20s-10 -21 -20 -21h-213c-15 0 -19 11 -19 21s7 19 23 19c18 0 40 8 40 35v63h-186c-12 0 -20 7 -20 17c0 3 1 7 3 12l1 1v1l6 8c30 42 128 181 128 305c0 16 14 19 23 19 c8 0 53 -2 71 -2s59 2 68 2c8 0 15 -6 15 -15l-1 -3c-3 -12 -163 -239 -243 -307h135v84c0 12 5 18 9 23l95 115c6 7 11 9 20 9c11 0 12 -9 12 -17v-214z","ts6":"M305 83c-13 0 -42 8 -49 21c-10 11 -15 26 -15 41c0 10 2 20 7 29c6 12 25 24 25 38c0 10 -13 15 -33 15c-21 0 -80 -5 -83 -190c0 -16 3 -24 9 -24c2 0 4 0 6 2c26 23 59 35 91 35c77 0 151 -67 151 -145c0 -45 -23 -90 -58 -118c-36 -29 -86 -36 -131 -36 c-84 0 -133 36 -174 110c-22 40 -30 92 -31 138v4c0 47 17 100 39 142c36 68 107 105 183 106c54 0 132 -17 142 -81c1 -4 1 -7 1 -11c0 -43 -38 -76 -80 -76zM222 2c-32 0 -58 -50 -58 -112s26 -112 58 -112s59 50 59 112s-27 112 -59 112z","ts8":"M334 36c47 -24 82 -57 82 -117c0 -135 -107 -178 -207 -178c-99 0 -189 40 -189 127c0 63 40 96 92 121c-48 27 -87 64 -87 133c0 84 79 137 195 137c27 0 174 -15 174 -117c0 -50 -24 -83 -60 -106zM282 59c33 19 53 45 53 85c0 70 -85 86 -117 86 c-44 0 -101 -21 -101 -63c0 -63 85 -80 165 -108zM205 -226c67 0 98 34 98 74c0 66 -74 87 -147 119c-44 -17 -79 -54 -79 -94c0 -65 61 -99 128 -99z"};
-/* ---- pitch detection (YIN) + piano note-event logic ---- */
+/* ==== detector start: microphone audio → piano keys. No page code in here (the tests run this block on its own) ==== */
+/* ---- pitch detection: YIN, plus checks made for the piano's very low and very high notes ----
+   Low notes: thick strings and a soundboard that barely radiates the fundamental, so a phone or laptop mic hears
+   mostly overtones. They get a second look over a longer stretch at an eighth of the sample rate (down to A0), and an
+   octave check: a note an octave (or a twelfth) lower adds overtones in between the ones we hear. If those are really
+   there, it is the lower note.
+   High notes: stiff strings pull the overtones (and YIN's answer) sharp, and pianos are tuned "stretched" anyway, so
+   the top keys sit sharp of textbook pitch. Keys are matched on a tuning curve (TUNE): a typical one until "Tune to my
+   piano" measures this piano, and the fundamental is weighed at each key's tuned frequency. */
 function yinPitch(buf, sr, opts) {
   const o = opts || {};
-  const minF = o.minF || 45, maxF = o.maxF || 4300, th = o.th || 0.2;
+  const minF = o.minF || 45, maxF = o.maxF || 4600, th = o.th || 0.2;
   const N = buf.length;
   const tauMax = Math.min(Math.floor(sr / minF), N >> 1);
   const tauMin = Math.max(2, Math.floor(sr / maxF));
@@ -564,10 +615,30 @@ function yinPitch(buf, sr, opts) {
 }
 
 function freqToMidi(f) { return 69 + 12 * Math.log2(f / 440); }
+function rmsOf(buf) { let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i]; return Math.sqrt(s / buf.length); }
 
-/* High notes (A#4 and up): piano strings there are stiff, so their overtones run sharp. The waveform is less
-   periodic, which pulls YIN's answer sharp and its confidence down. Settle these by the fundamental itself:
-   Goertzel power at each candidate semitone (a few cents either side, for stretch tuning). */
+/* ---- the tuning model ----
+   STRETCH: how far a typical, freshly tuned piano sits from textbook pitch, key by key, as this detector measures it
+   (cents; the bass a little flat, the top sharp). LOGB: how stiff the strings are (inharmonicity, log10 B): it decides
+   where the overtones land. "Tune to my piano" replaces both with this piano's own, sets the loudness gate from the
+   room and the mic, and the octave check's thresholds from how this piano's notes really look. */
+const STRETCH = [[21, -10], [36, -4], [48, -1], [60, 0], [72, 2], [84, 8], [96, 20], [108, 36]];
+const LOGB = [[21, -3.3], [36, -3.6], [48, -3.85], [60, -3.7], [72, -3.35], [84, -2.9], [96, -2.4], [108, -1.9]];
+const TUNE0 = { pts: null, logB: null, oct: null, tw: null, tol: 0.45, gateMin: 0.005 };
+const TUNE = { ...TUNE0 };
+function setTuning(cal) { Object.assign(TUNE, TUNE0, cal && cal.pts ? { pts: cal.pts, logB: cal.logB || null, oct: cal.oct || null, tw: cal.tw || null, tol: 0.42, gateMin: cal.gateMin || TUNE0.gateMin } : null); }
+function curveAt(pts, m) {
+  if (m <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) if (m <= pts[i][0]) { const [a, ca] = pts[i - 1], [b, cb] = pts[i]; return ca + (cb - ca) * (m - a) / (b - a); }
+  return pts[pts.length - 1][1];
+}
+const centsAt = m => curveAt(TUNE.pts || STRETCH, m);
+const keyHz = k => 440 * 2 ** ((k - 69 + centsAt(k) / 100) / 12);
+const stiffAt = k => 10 ** curveAt(TUNE.logB || LOGB, k);
+// nearest key on this piano's tuning, and how far off it (in semitones)
+function keyOf(f) { const m = freqToMidi(f), k = Math.round(m - centsAt(m) / 100); return { k, dev: m - k - centsAt(k) / 100 }; }
+
+/* ---- small signal tools: Hann window, Goertzel, FFT, decimation ---- */
 const HI = 70, hannCache = {};
 function hann(n) { return hannCache[n] || (hannCache[n] = Float32Array.from({ length: n }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (n - 1)))); }
 function gpow(buf, sr, f, win) {
@@ -575,20 +646,293 @@ function gpow(buf, sr, f, win) {
   for (let i = 0; i < buf.length; i++) { const s0 = buf[i] * win[i] + w * s1 - s2; s2 = s1; s1 = s0; }
   return s1 * s1 + s2 * s2 - w * s1 * s2;
 }
-function highPitch(buf, sr, near) {
-  const win = hann(buf.length), N = buf.length, pw = {};
-  let ew = 0; for (let i = 0; i < N; i++) { const v = buf[i] * win[i]; ew += v * v; }
-  if (!ew) return null;
-  const P = k => { if (k in pw) return pw[k]; let v = 0; for (const c of [-0.22, 0, 0.22]) { const f = 440 * 2 ** ((k + c - 69) / 12); if (f < sr / 2.2) v = Math.max(v, gpow(buf, sr, f, win)); } return (pw[k] = v / (ew * N / 3)); };
-  const ks = []; if (near) { for (let k = near - 1; k <= near + 1; k++) if (k >= HI && k <= 108) ks.push(k); } else for (let k = HI; k <= 108; k++) ks.push(k);
-  let bk = 0, best = 0; for (const k of ks) if (P(k) > best) { best = P(k); bk = k; }
-  // a real high note: its fundamental holds a good share of the sound, beats the semitones either side,
-  // and no louder note sits an octave below (that would make this an overtone of a lower note)
-  if (!bk || best < (near ? 0.18 : 0.3) || best < 3 * Math.max(P(bk - 1), P(bk + 1)) || P(bk - 12) > best * 0.5) return null;
-  return { f: 440 * 2 ** ((bk - 69) / 12), conf: 0.9 };
+const fftCache = {};
+// magnitude spectrum of x (Hann window, zero-padded to n, a power of 2): n/2 bins of sr/n Hz
+function spectrum(x, n) {
+  let c = fftCache[n];
+  if (!c) {
+    const bits = Math.log2(n), rev = new Uint32Array(n), cs = new Float64Array(n / 2), sn = new Float64Array(n / 2);
+    for (let i = 0; i < n; i++) { let r = 0; for (let j = 0; j < bits; j++) r |= ((i >> j) & 1) << (bits - 1 - j); rev[i] = r; }
+    for (let i = 0; i < n / 2; i++) { cs[i] = Math.cos(2 * Math.PI * i / n); sn[i] = -Math.sin(2 * Math.PI * i / n); }
+    c = fftCache[n] = { rev, cs, sn, re: new Float64Array(n), im: new Float64Array(n) };
+  }
+  const { rev, cs, sn, re, im } = c, L = Math.min(x.length, n), w = hann(L);
+  re.fill(0); im.fill(0);
+  for (let i = 0; i < L; i++) re[rev[i]] = x[x.length - L + i] * w[i];
+  for (let size = 2; size <= n; size <<= 1) {
+    const h = size >> 1, st = n / size;
+    for (let i = 0; i < n; i += size) for (let j = 0, t = 0; j < h; j++, t += st) {
+      const a = i + j, b = a + h, tr = re[b] * cs[t] - im[b] * sn[t], ti = re[b] * sn[t] + im[b] * cs[t];
+      re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+    }
+  }
+  const out = new Float32Array(n / 2);
+  for (let i = 0; i < n / 2; i++) out[i] = Math.sqrt(re[i] * re[i] + im[i] * im[i]);
+  return out;
+}
+const firCache = {};
+// low-pass (windowed sinc) and keep every D-th sample
+function decimate(x, D) {
+  let h = firCache[D];
+  if (!h) {
+    const T = 8 * D + 1, M = (T - 1) / 2, fc = 0.42 / D; h = new Float32Array(T); let s = 0;
+    for (let i = 0; i < T; i++) { const k = i - M, w = 0.42 - 0.5 * Math.cos(2 * Math.PI * i / (T - 1)) + 0.08 * Math.cos(4 * Math.PI * i / (T - 1)); h[i] = (k ? Math.sin(2 * Math.PI * fc * k) / (Math.PI * k) : 2 * fc) * w; s += h[i]; }
+    for (let i = 0; i < T; i++) h[i] /= s;
+    firCache[D] = h;
+  }
+  const T = h.length, n = Math.floor((x.length - T) / D) + 1, out = new Float32Array(Math.max(0, n));
+  for (let j = 0; j < n; j++) { let a = 0; const o = j * D; for (let i = 0; i < T; i++) a += x[o + i] * h[i]; out[j] = a; }
+  return out;
 }
 
-function rmsOf(buf) { let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i]; return Math.sqrt(s / buf.length); }
+/* ---- high notes: weigh the fundamental at each key's tuned frequency (searched ±0.4 semitone, finer up top) ----
+   A real high note: its fundamental holds a good share of the sound, beats the keys either side, and no louder note
+   sits an octave below (that would make this an overtone of a lower note). */
+function highPitch(buf, sr, near, ctx) {
+  const win = hann(buf.length), N = buf.length, pw = {}, fq = {};
+  let ew = 0; for (let i = 0; i < N; i++) { const v = buf[i] * win[i]; ew += v * v; }
+  if (!ew) return null;
+  const norm = ew * N / 3; let blind = false;
+  const P = k => {
+    if (k in pw) return pw[k];
+    const f0 = keyHz(k), step = Math.min(0.1, Math.max(0.02, 8.6 * sr / N / f0));   // about half a bin
+    let v = 0, bf = f0;
+    for (let c = -0.4; c <= 0.4 + 1e-9; c += step) { const f = f0 * 2 ** (c / 12); if (f < sr / 2.2) { const g = gpow(buf, sr, f, win); if (g > v) { v = g; bf = f; } } }
+    fq[k] = bf; return (pw[k] = v / norm);
+  };
+  if (!near) {
+    // nothing to go on: find the loudest key first from the frame's spectrum, then weigh it properly
+    if (!ctx.fast) ctx.fast = { mag: spectrum(buf, 4096), hz: sr / 4096, nyq: sr / 2 };
+    const { mag, hz } = ctx.fast; let bv = 0;
+    for (let k = HI; k <= 108; k++) { const f0 = keyHz(k); if (f0 > sr / 2.2) break; let v = 0; for (let i = Math.floor(f0 * 0.977 / hz); i <= Math.ceil(f0 * 1.024 / hz) && i < mag.length; i++) v = Math.max(v, mag[i]); if (v > bv) { bv = v; near = k; } }
+    if (!near || bv * bv / norm < 0.2) return null;
+    // and a real high note has little sound below it: a loud overtone of a low note has its brothers down there
+    const fb = keyHz(near) * 0.8 / hz; let lowE = 0, pkE = 0;
+    for (let i = 1; i < fb; i++) lowE += mag[i] * mag[i];
+    for (let i = Math.floor(fb / 0.8 * 0.985); i <= Math.ceil(fb / 0.8 * 1.015) + 1; i++) pkE += mag[i] * mag[i];
+    if (lowE > pkE * 0.5) return null;
+    blind = true;
+  }
+  let bk = 0, best = 0;
+  for (let k = near - 1; k <= near + 1; k++) if (k >= HI && k <= 108 && P(k) > best) { best = P(k); bk = k; }
+  if (!bk || best < (blind ? 0.22 : 0.18) || best < 3 * Math.max(P(bk - 1), P(bk + 1)) || P(bk - 12) > best * 0.5) return null;
+  return { f: fq[bk], k: bk, conf: 0.9 };
+}
+
+/* ---- low notes: a longer look (up to ~0.34 s, from the attack on) at an eighth of the sample rate ---- */
+function lowPitch(lb, sr, since) {
+  const D = Math.max(1, Math.round(sr / 6000)), len = Math.min(lb.length, Math.max(4096, Math.round(since)));
+  const x = decimate(lb.subarray(lb.length - len), D), r = sr / D;
+  if (x.length < 320) return null;
+  const p = yinPitch(x, r, { minF: 25, maxF: 300, th: 0.15 });
+  return p ? { f: p.f, conf: p.conf, x, r } : null;
+}
+
+/* ---- the octave check ----
+   How sure are we that the note sounding is the one at fL rather than the one q times higher (q 2: an octave,
+   3: a twelfth)? Only the lower note has overtones at the multiples of fL that are not multiples of q·fL. Each of
+   those counts for how clearly it stands above its surroundings (8 dB: not at all, 18 dB: fully). 0 … 1.
+   With a huge q every overtone counts: how much this looks like a note at fL at all. */
+function oddEvidence(S, fL, B, q, nMax, tolC) {
+  const { mag, hz } = S, top = Math.min(S.nyq * 0.9, 3000);
+  let num = 0, den = 0;
+  for (let n = 1; n <= (nMax || 9); n++) {
+    if (n % q === 0) continue;
+    const fn = n * fL * Math.sqrt(1 + B * n * n); if (fn > top) break;
+    const c = fn / hz, tb = Math.max(1.5, c * (2 ** ((tolC || 40) / 1200) - 1));
+    if (c - tb < 1) continue;
+    let pk = 0; for (let i = Math.floor(c - tb); i <= Math.ceil(c + tb) && i < mag.length; i++) if (mag[i] > pk) pk = mag[i];
+    const half = 0.45 * fL / hz, a = Math.max(1, Math.floor(c - half)), b = Math.min(mag.length - 1, Math.ceil(c + half)), nb = [];
+    for (let i = a; i <= b; i++) if (Math.abs(i - c) > tb + 1) nb.push(mag[i]);
+    if (nb.length < 3) continue;
+    nb.sort((u, v) => u - v);
+    const snr = 20 * Math.log10((pk + 1e-12) / (nb[nb.length >> 1] + 1e-12)), w = n === 1 ? 0.6 : 1 / Math.sqrt(n);
+    num += w * Math.min(1, Math.max(0, (snr - 8) / 10)); den += w;
+  }
+  return den ? num / den : 0;
+}
+// the spectrum to judge a candidate fundamental fL on: the long, decimated stretch below ~110 Hz, else this frame
+function specFor(ctx, fL) {
+  if (fL < 110 && ctx.lb) {
+    if (!ctx.slow) { const lo = ctx.lo || { x: decimate(ctx.lb.subarray(ctx.lb.length - Math.min(ctx.lb.length, Math.max(4096, Math.round(ctx.since)))), Math.max(1, Math.round(ctx.sr / 6000))), r: ctx.sr / Math.max(1, Math.round(ctx.sr / 6000)) }; ctx.slow = { mag: spectrum(lo.x, 2048), hz: lo.r / 2048, nyq: lo.r / 2 }; }
+    return ctx.slow;
+  }
+  if (!ctx.fast) ctx.fast = { mag: spectrum(ctx.buf, 4096), hz: ctx.sr / 4096, nyq: ctx.sr / 2 };
+  return ctx.fast;
+}
+const octTh = L => TUNE.oct ? curveAt(TUNE.oct, L) : 0.5, twTh = L => TUNE.tw ? curveAt(TUNE.tw, L) : 0.55;
+const evOf = (ctx, L, q) => oddEvidence(specFor(ctx, keyHz(L)), keyHz(L), stiffAt(L), q, TUNE.logB ? 12 : 9, TUNE.logB ? 28 : 40);
+
+/* ---- one frame → the key being played: { k, f (Hz measured), conf } or null ---- */
+function detectKey(buf, sr, lb, since) {
+  const tol = TUNE.tol, ctx = { buf, sr, lb, since: since || 1e9 };
+  let k = null, f = 0, conf = 0;
+  const y = yinPitch(buf, sr), yq = y && y.conf > 0.72 ? keyOf(y.f) : null, yk = yq && Math.abs(yq.dev) < tol && yq.k >= 21 && yq.k <= 108 ? yq.k : null;
+  const hiNear = yq && yq.k >= HI - 1 ? yq.k : 0;
+  if (yk !== null && yk < HI) { k = yk; f = y.f; conf = y.conf; }
+  else if (hiNear) {
+    const h = highPitch(buf, sr, hiNear, ctx);
+    if (h) { k = h.k; f = h.f; conf = h.conf; }
+    else if (yk !== null && y.conf >= 0.88 && Math.abs(yq.dev) < 0.35) { k = yk; f = y.f; conf = y.conf; }   // a clear, steady high note
+  }
+  if (lb && (k === null || k <= 47) && !hiNear) {
+    const lo = ctx.lo = lowPitch(lb, sr, ctx.since);
+    if (lo && lo.conf > 0.55) {
+      const q = keyOf(lo.f);
+      // a real low note shows its own overtones (YIN on the slowed-down audio can also land on a sub-multiple of a high
+      // one). The lowest strings are too stiff for YIN to be very sure, so the overtones carry more of the weight there.
+      // Its odd overtones in particular: when the slowed-down YIN halves a fading higher note's pitch, the even ones are
+      // there (they are that note's own) and the odd ones are not. Measured on the test pianos: real low notes 0.47 or
+      // more in 9 frames of 10, halved ones 0.00 in 9 of 10; at 0.2 this drops 4 of 4748 good frames and 161 of 168 bad.
+      if (Math.abs(q.dev) < tol && q.k >= 21 && q.k <= 59 && (k === null || (q.k !== k && ![12, 19, 24].includes(k - q.k) && lo.conf > conf + 0.1))) {
+        const fq = keyHz(q.k), S = specFor(ctx, fq), B = stiffAt(q.k);
+        if (oddEvidence(S, fq, B, 1e9, 8, 40) >= (lo.conf > 0.75 ? 0.4 : 0.55) && oddEvidence(S, fq, B, 2, 8, 40) >= 0.2) { k = q.k; f = lo.f; conf = Math.max(lo.conf, 0.73); }
+      }
+    }
+  }
+  if (k === null && !hiNear) { const h = highPitch(buf, sr, 0, ctx); if (h) { k = h.k; f = h.f; conf = h.conf; } }   // nothing yet: a high note YIN missed?
+  if (k !== null && k <= 84) {
+    // was that an overtone? up to two octaves down, then a twelfth (the 2nd, 3rd, 4th, 6th and 8th overtones)
+    for (let i = 0; i < 2 && k - 12 >= 21 && evOf(ctx, k - 12, 2) >= octTh(k - 12); i++) k -= 12;
+    if (k - 19 >= 21 && evOf(ctx, k - 19, 3) >= twTh(k - 19)) k -= 19;
+  }
+  return k === null ? null : { k, f, conf };
+}
+
+/* ---- "Tune to my piano": measure one frame of a key we asked for (K), assuming no tuning at all ----
+   Off-by-octave readings still count for the tuning (folded back onto K); how often the plain detector got the octave
+   wrong, the overtone evidence for and against the octave check, the level and the string stiffness are kept too. */
+function fundAt(buf, sr, f0, span) {   // the strongest frequency within ±span semitones of f0, in semitones from f0
+  const win = hann(buf.length), step = Math.min(0.04, Math.max(0.01, 4.3 * sr / buf.length / f0));
+  let best = 0, bc = 0, tot = 0;
+  for (let c = -span; c <= span + 1e-9; c += step) { const f = f0 * 2 ** (c / 12); if (f >= sr / 2.2) break; const g = gpow(buf, sr, f, win); tot += g; if (g > best) { best = g; bc = c; } }
+  return best > 0 ? { c: bc, share: best / (tot * step / (2 * span) + 1e-20) } : null;
+}
+function stiffFit(S, f0) {   // least squares on (fn/n)^2 = f0^2 (1 + B n^2), from the overtone peaks
+  let B = 10 ** curveAt(LOGB, freqToMidi(f0)), pts = [];
+  for (let it = 0; it < 3; it++) {
+    pts = [];
+    for (let n = 1; n <= 24; n++) {
+      const fn = n * f0 * Math.sqrt(1 + B * n * n); if (fn > S.nyq * 0.85) break;
+      const c = fn / S.hz, tb = Math.max(2, 0.06 * f0 / S.hz); let pk = 0, pi = -1;
+      for (let i = Math.max(1, Math.floor(c - tb)); i <= Math.ceil(c + tb) && i < S.mag.length - 1; i++) if (S.mag[i] > pk) { pk = S.mag[i]; pi = i; }
+      if (pi < 1) continue;
+      const nb = []; for (let i = Math.max(1, Math.floor(c - 3 * tb)); i <= Math.min(S.mag.length - 1, Math.ceil(c + 3 * tb)); i++) nb.push(S.mag[i]);
+      nb.sort((u, v) => u - v); if (pk < nb[nb.length >> 1] * 6) continue;   // 15 dB over its surroundings
+      const a = Math.log(S.mag[pi - 1] + 1e-12), b = Math.log(pk), cc = Math.log(S.mag[pi + 1] + 1e-12), d = a + cc - 2 * b;
+      pts.push([n, (pi + (d < 0 ? (a - cc) / (2 * d) : 0)) * S.hz]);
+    }
+    if (pts.length < 5) return null;
+    let sx = 0, sy = 0, sxx = 0, sxy = 0; for (const [n, fn] of pts) { const X = n * n, Y = (fn / n) ** 2; sx += X; sy += Y; sxx += X * X; sxy += X * Y; }
+    const m = pts.length, sl = (m * sxy - sx * sy) / (m * sxx - sx * sx), ic = (sy - sl * sx) / m;
+    if (!(ic > 0)) return null;
+    B = Math.min(0.05, Math.max(1e-5, sl / ic)); f0 = Math.sqrt(ic);
+  }
+  return { B, f0, n: pts.length };
+}
+function calFrame(buf, sr, lb, since, K) {
+  const out = { r: rmsOf(buf) }, nom = 440 * 2 ** ((K - 69) / 12);
+  const fold = m => { const d = m - K, o = Math.round(d / 12), c = d - 12 * o; return Math.abs(c) < 0.8 ? { c, o } : null; };
+  const y = yinPitch(buf, sr);
+  if (y && y.conf > 0.6) { const q = fold(freqToMidi(y.f)); if (q) { out.y = q.c; out.yo = q.o; out.yc = y.conf; } }
+  if (lb && K <= 47) { const lo = lowPitch(lb, sr, since); if (lo && lo.conf > 0.6) { const q = fold(freqToMidi(lo.f)); if (q) { out.l = q.c; out.lo = q.o; } } }
+  if (K >= HI - 2) { const h = fundAt(buf, sr, nom, 0.8); if (h && h.share > 4) out.h = h.c; }
+  const c = out.y ?? out.l ?? out.h;
+  if (c != null && out.r > 0) {
+    const ctx = { buf, sr, lb, since }, fK = nom * 2 ** (c / 12), S = specFor(ctx, fK), Sb = specFor(ctx, fK / 2), St = specFor(ctx, fK / 3);
+    const sf = stiffFit(S, fK); if (sf) out.B = sf.B;
+    const B = sf ? sf.B : 10 ** curveAt(LOGB, K);
+    out.oP = oddEvidence(S, fK, B, 2); out.oN = oddEvidence(Sb, fK / 2, B, 2);       // K itself vs an octave below K
+    out.tP = oddEvidence(S, fK, B, 3); out.tN = oddEvidence(St, fK / 3, B, 3);       // the same for a twelfth
+  }
+  return out;
+}
+const med = a => { const s = a.filter(v => v != null && isFinite(v)).sort((u, v) => u - v); return s.length ? s[s.length >> 1] : null; };
+// one captured strike of K (its frames from ~0.1 s after the attack) → what it tells us, or why it can't be used
+function calNote(frames, K) {
+  const fr = frames.filter(x => x.y != null || x.l != null || x.h != null);
+  if (fr.length < 4) return { K, ok: false, why: 'quiet' };
+  const cs = fr.map(x => K >= HI ? (x.h ?? x.y) : K <= 40 ? (x.l ?? x.y) : (x.y ?? x.l ?? x.h)), c = med(cs);
+  const near = cs.filter(v => v != null && Math.abs(v - c) < 0.25).length / cs.length;
+  if (near < 0.6) return { K, ok: false, why: 'unsteady' };
+  if (Math.abs(c) > 0.7) return { K, ok: false, why: 'key', c };
+  const yo = fr.filter(x => x.yo != null);
+  return { K, ok: true, cents: Math.round(c * 100), level: Math.max(...frames.map(x => x.r)), logB: (b => b ? Math.log10(b) : null)(med(fr.map(x => x.B))),
+    oP: med(fr.map(x => x.oP)), oN: med(fr.map(x => x.oN)), tP: med(fr.map(x => x.tP)), tN: med(fr.map(x => x.tN)),
+    octWrong: yo.length ? yo.filter(x => x.yo !== 0).length / yo.length : 0 };
+}
+// all the measured notes (+ the quiet room) → a tuning for setTuning(): a curve, a gate, thresholds
+function calBuild(notes, floor) {
+  const ok = notes.filter(n => n.ok).sort((a, b) => a.K - b.K);
+  if (ok.length < 2) return null;
+  const pts = ok.map(n => [n.K, n.cents]), S0 = m => curveAt(STRETCH, m);
+  if (pts[0][0] > 21) pts.unshift([21, pts[0][1] + Math.round(S0(21) - S0(pts[0][0]))]);
+  if (pts[pts.length - 1][0] < 108) { const [k, c] = pts[pts.length - 1]; pts.push([108, c + Math.round(S0(108) - S0(k))]); }
+  const lb = ok.filter(n => n.logB != null).map(n => [n.K, +n.logB.toFixed(2)]);
+  // a threshold where this piano's real lower notes (P) and its false ones (N) part ways; P at K, N at K−12 (or K−19)
+  const th = (P, N, q, d) => {
+    const ps = ok.filter(n => n[P] != null).map(n => [n.K, n[P]]), ns = ok.filter(n => n[N] != null).map(n => [n.K - q, n[N]]);
+    if (ps.length < 2 || ns.length < 2) return null;
+    const keys = [...new Set([...ps, ...ns].map(x => x[0]))].sort((a, b) => a - b);
+    return keys.map(k => { const p = curveAt(ps, k), n = curveAt(ns, k); return [k, +(p > n + 0.15 ? Math.min(0.75, Math.max(0.25, (p + n) / 2)) : d).toFixed(2)]; });
+  };
+  const soft = Math.min(...ok.map(n => n.level));
+  return { v: 1, pts, logB: lb.length >= 2 ? lb : null, oct: th('oP', 'oN', 12, 0.5), tw: th('tP', 'tN', 19, 0.55),
+    gateMin: +Math.min(0.005, Math.max(0.0008, (floor || 0) * 2.2, soft / 16)).toFixed(5), floor: floor || 0, keys: ok.map(n => n.K) };
+}
+
+/* "Tune to my piano", live. The page asks for one key at a time; this hears the strike and measures it. feed() takes
+   the same frames as the listener and returns { r } every frame, plus { floor } when the quiet moment ends, { struck }
+   when an attack starts, and { done } 0.7 s after it: calNote's verdict, with the key the plain detector heard. */
+function makeTuner() {
+  const T = { phase: 'idle', K: null, floor: 0, q: [], qAt: 0, qMs: 1500, rh: [], t0: -1, fr: [], hk: [] };
+  T.gate = () => Math.max(0.0006, T.floor * 2);
+  T.quiet = (now, ms) => { T.phase = 'quiet'; T.q = []; T.qAt = now; T.qMs = ms || 1500; };
+  T.ask = K => { T.phase = 'note'; T.K = K; T.t0 = -1; };
+  T.stop = () => { T.phase = 'idle'; T.t0 = -1; };
+  // calNote folds octaves (it has to: YIN often reads a bass note an octave up), so a strike in the wrong octave would
+  // pass. The overtones tell: the asked key has odd partials of its own (oP), a key an octave or more below it also has
+  // odd partials of half its pitch (oN). And a key with another name is plainly what the detector hears.
+  function judge() {
+    const K = T.K, res = calNote(T.fr, K), cnt = {};
+    for (const k of T.hk) if (k != null) cnt[k] = (cnt[k] || 0) + 1;
+    const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
+    res.heard = top && top[1] >= Math.max(4, T.hk.length * 0.4) ? +top[0] : null;
+    res.peak = Math.max(0, ...T.fr.map(x => x.r));
+    const h = res.heard, why = w => Object.assign(res, { ok: false, why: w });
+    if (h != null && (h - K) % 12 !== 0) return why('key');
+    if (res.ok && res.oP != null && res.oP < 0.2) return why('high');
+    if (res.ok && res.oN != null && res.oN > 0.3) return why('low');
+    if (!res.ok && h != null && h !== K) return why(h > K ? 'high' : 'low');
+    return res;
+  }
+  T.feed = (buf, sr, now, lb) => {
+    const r = rmsOf(buf), rh = T.rh, ev = { r };
+    rh.push(r); if (rh.length > 8) rh.shift();
+    if (T.phase === 'quiet') {
+      if (now - T.qAt > 150) T.q.push(r);
+      if (now - T.qAt >= T.qMs) { T.floor = med(T.q) || 0; T.phase = 'idle'; ev.floor = T.floor; }
+      return ev;
+    }
+    if (T.phase !== 'note') return ev;
+    if (T.t0 < 0) {
+      const n = rh.length, prev = n >= 4 ? Math.min(rh[n - 2], rh[n - 3], rh[n - 4]) : Infinity, g = T.gate();
+      if (r > g && r > prev * 1.6 + g * 0.2) { T.t0 = now; T.fr = []; T.hk = []; ev.struck = true; }
+      return ev;
+    }
+    const dt = now - T.t0;
+    if (dt >= 100 && dt <= 700) {
+      const since = (dt + 40) / 1000 * sr, p = detectKey(buf, sr, lb, since);
+      T.fr.push(calFrame(buf, sr, lb, since, T.K)); T.hk.push(p ? p.k : null);
+    } else if (dt > 700) {
+      T.t0 = -1; T.tries++;
+      const res = ev.done = judge();
+      if (res.ok) T.phase = 'idle';
+    }
+    return ev;
+  };
+  return T;
+}
 
 /* Turns a stream of analysis frames (~30 per second) into discrete "key pressed" events.
    Path 1: a fresh attack (energy jump) followed by 3 frames of the same pitch.
@@ -596,26 +940,30 @@ function rmsOf(buf) { let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i
 function makeNoteListener(onNote, onLive) {
   const st = { hist: [], onsetAt: -1, emitted: true, rmsHist: [], lowHist: [], hfHist: [], hfLow: [], floor: 0.002, muteUntil: 0, sens: 1, ratio: 1.2,
     lastLive: null, liveHist: [], preMidi: null, preR: 0, runMidi: null, runStrong: 0, runR0: 0, runPk: 0, lastEmit: null, lastEmitAt: -1e9, recent: [],
-    held: null, heldOff: 0, expect: null };
+    held: null, heldOff: 0, expect: null, emitR: 0, dip: Infinity };
   const harm = d => d === 12 || d === 19 || d === 24;
-  function emit(m, now, strike) {
+  function emit(m, now, strike, level) {
     // the key that was just played is still sounding (held down or ringing): hearing it again is not a new press,
     // unless it was clearly struck again. It counts again once it has gone quiet (let go) or another note took over.
     if (m === st.held && !strike) return;
-    st.held = m; st.heldOff = 0;
+    st.held = m; st.heldOff = 0; st.emitR = level || st.rmsHist[st.rmsHist.length - 1] || 0; st.dip = Infinity;
     st.lastEmit = m; st.lastEmitAt = now;
     st.recent.push([m, now]); if (st.recent.length > 8) st.recent.shift();
     if (now >= st.muteUntil) onNote(m);
   }
-  st.feed = function (buf, sr, now) {
+  // lb (optional): a longer stretch of the same audio, ending at the same moment, for the low notes
+  st.feed = function (buf, sr, now, lb) {
     const r = rmsOf(buf);
     const rh = st.rmsHist; rh.push(r); if (rh.length > 6) rh.shift();
     // noise floor = quietest frame over the last ~3 s, so a noisy room raises the gate
     const lh = st.lowHist; lh.push(r); if (lh.length > 90) lh.shift();
     let mn = Infinity; for (let i = 0; i < lh.length; i++) if (lh[i] < mn) mn = lh[i];
     st.floor = mn;
-    const gate = Math.max(0.005, st.floor * 2) / st.sens;
-    const n = rh.length, prev = n >= 4 ? Math.min(rh[n - 2], rh[n - 3], rh[n - 4]) : n >= 2 ? rh[n - 2] : 0;
+    const gate = st.gate = Math.max(TUNE.gateMin, st.floor * 2) / st.sens;
+    // compared with the quietest of the last 3 frames; right after an attack only with the frame before (the same attack
+    // is still rising, and the silence before it must not make it look like a second one)
+    const n = rh.length, prev = n >= 4 && now - st.onsetAt > 140 ? Math.min(rh[n - 2], rh[n - 3], rh[n - 4]) : n >= 2 ? rh[n - 2] : 0;
+    if (r < st.dip) st.dip = r;
     // brightness of just the newest ~30 ms: a hammer strike adds fresh high partials even when
     // the overall level barely changes (one note handing over to another of the same loudness)
     const seg = Math.min(buf.length - 1, Math.round(sr * 0.03));
@@ -627,15 +975,19 @@ function makeNoteListener(onNote, onLive) {
     const bright = hf > hprev * 1.8 && hf > hmn * 4 / st.sens;
     if (r > gate && (r > prev * st.ratio + gate * 0.15 || bright)) {
       // a new attack; while one is still settling, the rising energy of the same attack must not restart it
-      if (st.emitted) { st.onsetAt = now; st.emitted = false; st.hist = []; st.preMidi = st.liveHist.slice(-4).reverse().find(x => x !== null) ?? null; st.preR = prev; }
-      else if (now - st.onsetAt > 300) { st.onsetAt = now; st.hist = []; }
+      if (st.emitted) { st.onsetAt = now; st.emitted = false; st.hist = []; st.fine = []; st.preMidi = st.liveHist.slice(-4).reverse().find(x => x !== null) ?? null; st.preR = prev; }
+      else if (now - st.onsetAt > 300) { st.onsetAt = now; st.hist = []; st.fine = []; }
     }
-    let midi = null, f = null, conf = 0;
+    let midi = null, f = null, conf = 0, fine = null;
     if (r > gate * 0.6) {
-      let p = yinPitch(buf, sr);
-      const kY = p ? Math.round(freqToMidi(p.f)) : 0;
-      if (!p || p.conf <= 0.72 || kY >= HI) { const h = highPitch(buf, sr, p && kY >= HI - 1 ? kY : 0); p = h || (p && p.conf > 0.72 && kY < HI ? p : null); }
-      if (p && p.conf > 0.72) { const m = freqToMidi(p.f), k = Math.round(m); if (Math.abs(m - k) < 0.42 && k >= 21 && k <= 108) { midi = k; f = p.f; conf = p.conf; } }
+      // the long look starts at the attack, so the note before doesn't blur the low notes
+      const since = !st.emitted && st.onsetAt >= 0 ? (now - st.onsetAt + 40) / 1000 * sr : 1e9;
+      const p = detectKey(buf, sr, lb, since);
+      if (p) {
+        midi = p.k; f = p.f; conf = p.conf;
+        // the exact pitch, folded onto the key (f may be an overtone's): a piano holds it, a voice wobbles and glides
+        let d = freqToMidi(f) - midi; d -= Math.abs(d - 19) < 1 ? 19 : 12 * Math.round(d / 12); fine = d;
+      }
     }
     const strong = midi !== null && conf > 0.85 && r > gate * 1.5;
     if (midi !== null && midi === st.runMidi) { st.runStrong = strong ? st.runStrong + 1 : 0; if (r > st.runPk) st.runPk = r; }
@@ -646,9 +998,10 @@ function makeNoteListener(onNote, onLive) {
     if (!st.emitted && st.onsetAt >= 0) {
       if (now - st.onsetAt > 600) st.emitted = true;
       else {
-        st.hist.push(midi);
-        const h = st.hist, k = h.length;
-        if (k >= 3 && midi !== null && h[k - 2] === midi && h[k - 3] === midi) {
+        st.hist.push(midi); (st.fine || (st.fine = [])).push(fine);
+        // 3 frames that agree (about 0.1 s), on a pitch that holds still; the top keys ring so briefly that 2 have to do
+        const h = st.hist, k = h.length, need = midi >= 84 ? 2 : 3, fs = st.fine.slice(-need);
+        if (k >= need && midi !== null && h[k - 2] === midi && (need < 3 || h[k - 3] === midi) && Math.max(...fs) - Math.min(...fs) <= 0.25) {
           st.emitted = true;
           // same pitch as the note already ringing, with only a small bump: the old note is
           // still sounding over a softer new one, so this is not a new key press
@@ -656,8 +1009,11 @@ function makeNoteListener(onNote, onLive) {
           // believed sooner and with a smaller jump in loudness (a held note makes no fresh attack at all)
           const rS = Math.max(rh[n - 1], n > 1 ? rh[n - 2] : 0, n > 2 ? rh[n - 3] : 0), want = midi === st.expect, base = Math.max(st.preR, gate * 0.5);
           const ringing = (midi === st.preMidi || midi === st.lastEmit) && rS < base * (want ? 1.3 : 1.8);
-          const dup = midi === st.lastEmit && now - st.lastEmitAt < (want ? 170 : 400);
-          if (!ringing && !dup) emit(midi, now, rS > base * (want ? 1.3 : 2.5));
+          // the same key again soon after: one strike counted twice, unless the last one had died away and this one comes
+          // back near its full loudness (a quick, detached repeat)
+          const fresh = st.dip < st.emitR * 0.25 && rS > st.emitR * 0.5;
+          const dup = midi === st.lastEmit && now - st.lastEmitAt < (want ? 170 : 400) && !fresh;
+          if (!ringing && !dup) emit(midi, now, rS > base * (want ? 1.3 : 2.5), rS);
         }
         return;
       }
@@ -673,6 +1029,8 @@ function makeNoteListener(onNote, onLive) {
   };
   return st;
 }
+/* ==== detector end ==== */
+
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const LET = ['C','D','E','F','G','A','B'], SEMI = [0,2,4,5,7,9,11];
@@ -801,6 +1159,20 @@ ownStats = cleanStats(ownStats); ownDays = cleanDays(ownDays); others = cleanOth
 if (!(cfg.sens >= .5 && cfg.sens <= 3)) cfg.sens = DEF.sens;
 cfg.pick = Array.isArray(cfg.pick) ? [...new Set(cfg.pick.filter(id => typeof id === 'string' && /^[tb]\d{1,2}$/.test(id)))] : [];
 cfg.vol = Math.round(+cfg.vol); if (!(cfg.vol >= 0 && cfg.vol <= 100)) cfg.vol = DEF.vol;
+// "Tune to my piano": what the mic learned about this piano (makeTuner → calBuild). Kept on this device only, apart
+// from the save code, Combine/Replace and undo: it belongs to this piano, this room and this mic, not to the player.
+const CAL_LS = 'noteDojo.cal', canTune = !inFrame && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+function cleanCal(c) {
+  const pairs = a => Array.isArray(a) && a.length >= 2 && a.every(p => Array.isArray(p) && p.length === 2 && Number.isFinite(p[0]) && Number.isFinite(p[1]));
+  const srt = a => a.slice().sort((p, q) => p[0] - q[0]);
+  if (!c || c.v !== 1 || !pairs(c.pts)) return null;
+  return { v: 1, pts: srt(c.pts), logB: pairs(c.logB) ? srt(c.logB) : null, oct: pairs(c.oct) ? srt(c.oct) : null, tw: pairs(c.tw) ? srt(c.tw) : null,
+    gateMin: c.gateMin > 0 && c.gateMin <= 0.005 ? c.gateMin : undefined, floor: c.floor > 0 ? +c.floor : 0,
+    keys: Array.isArray(c.keys) ? c.keys.filter(Number.isFinite) : [], at: +c.at || 0, mic: typeof c.mic === 'string' ? c.mic.slice(0, 120) : '' };
+}
+let pianoCal = null;
+try { pianoCal = cleanCal(JSON.parse(localStorage.getItem(CAL_LS) || 'null')); } catch (e) {}
+setTuning(pianoCal);
 // this device: a random id made once, and what kind of device it is (only used for labels like "from iPhone")
 const UA = navigator.userAgent, KINDS = ['an older save', 'iPhone', 'iPad', 'Mac', 'Windows PC', 'Android', 'computer'];
 const DEV_KIND = /iPad/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1) ? 2 : /iPhone|iPod/.test(UA) ? 1 : /Android/.test(UA) ? 5 : /Mac/.test(UA) ? 3 : /Win/.test(UA) ? 4 : 6;
@@ -1804,14 +2176,15 @@ async function startMic2(auto) {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { mic.err = 'No microphone access in this browser.' + (inFrame ? FRAME_TIP : ''); if (!auto) toast(mic.err); renderInput(); return; }
   try { micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
   catch (e) { const n = e && e.name; mic.err = n === 'NotFoundError' ? 'No microphone found.' : n === 'NotReadableError' || n === 'AbortError' ? 'The mic is busy in another app (a call or a recorder?). Close it and try again.' : inFrame ? 'The mic is blocked inside this viewer.' + FRAME_TIP : MIC_DENIED; if (!auto) toast(mic.err); renderInput(); return; }
-  const a = getAC(); if (!a) { mic.err = 'Audio is not available in this browser.'; renderInput(); return; }
+  // no audio engine: let go of the mic again, or the browser keeps showing it as in use
+  const a = getAC(); if (!a) { micStream.getTracks().forEach(t => t.stop()); micStream = null; mic.err = 'Audio is not available in this browser.'; if (!auto) toast(mic.err); renderInput(); return; }
   if (a.state !== 'running') a.resume().then(renderInput, () => {});
-  micSrc = a.createMediaStreamSource(micStream); const an = a.createAnalyser(); an.fftSize = 4096; micSrc.connect(an);
-  const buf = new Float32Array(an.fftSize), bytes = typeof an.getFloatTimeDomainData === 'function' ? null : new Uint8Array(an.fftSize);
+  // 16384 samples (~0.35 s) for the lowest notes; the newest 4096 of them are the frame for everything else
+  micSrc = a.createMediaStreamSource(micStream); const an = a.createAnalyser(); an.fftSize = 16384; micSrc.connect(an);
+  const buf = new Float32Array(an.fftSize), sub = buf.subarray(an.fftSize - 4096), bytes = typeof an.getFloatTimeDomainData === 'function' ? null : new Uint8Array(an.fftSize);
   const tr = micStream.getAudioTracks()[0];
   if (tr) tr.onended = () => { if (mic.on) { stopMic(true); mic.err = 'The microphone stopped (another app may have taken it). Tap Turn on to start it again.'; renderInput(); } };
-  listener = makeNoteListener(m => onKey(m, 'mic'), micLive);
-  listener.sens = cfg.sens; listener.expect = card && cfg.mode !== 'place' ? card.midi : null;
+  newListener();
   mic.on = true; cfg.input = 'mic'; save();
   clearInterval(micTimer);
   mic.frames = 0; mic.sound = false; mic.paused = false;
@@ -1820,10 +2193,15 @@ async function startMic2(auto) {
     if (bytes) { an.getByteTimeDomainData(bytes); for (let i = 0; i < bytes.length; i++) buf[i] = (bytes[i] - 128) / 128; } else an.getFloatTimeDomainData(buf);
     // a working mic always has a little noise; exact zeros for 4 s means the audio graph never connected
     if (!mic.sound) { for (let i = 0; i < buf.length; i += 32) if (buf[i] !== 0) { mic.sound = true; break; } if (!mic.sound && ++mic.frames > 120 && !micHealed) { micHealed = true; healMic(); return; } }
-    listener.feed(buf, a.sampleRate, performance.now());
+    if (tune.on) tuneFeed(sub, a.sampleRate, performance.now(), buf); else listener.feed(sub, a.sampleRate, performance.now(), buf);
   }, 33);
   keepAwake();
   renderInput(); if (card) renderSide();
+  tuneTip();
+}
+function newListener() {
+  listener = makeNoteListener(m => onKey(m, 'mic'), micLive);
+  listener.sens = cfg.sens; listener.expect = card && cfg.mode !== 'place' ? card.midi : null;
 }
 let micHealed = false;
 function healMic() { stopMic(true); try { if (ac) ac.close(); } catch (e) {} ac = null; startMic(true); }
@@ -1875,9 +2253,187 @@ function renderInput() {
   const cs = $('#micSt'); cs.className = mic.err ? 'err' : '';
   cs.textContent = mic.err || (mic.on ? 'Listening. Play one note at a time, pedal up.' : mic.paused ? 'Paused after 10 quiet minutes to save battery. Tap anywhere to resume.' : 'Off. Use this for an acoustic piano.');
   $('#micBtn').textContent = mic.on ? 'Turn off' : 'Turn on';
-  $('#sens').value = cfg.sens;
+  $('#sens').value = cfg.sens; sensOut();
   $('#startNote').hidden = !inFrame;
   const fn = $('#frameNote'); fn.hidden = !inFrame; fn.textContent = 'Inside the Claude app, the mic and MIDI are blocked. Tapping works everywhere. To use your piano, open Note Dojo from its own web link in Safari or Chrome.';
+  $('#tuneRow').hidden = !canTune;
+  if (canTune) {
+    const c = pianoCal, now = micName();
+    $('#tuneSt').textContent = !c ? 'Play 7 notes and the mic learns how your piano sounds. The best fix for missed low and high notes.'
+      : c.mic && now && c.mic !== now ? `Tuned with another microphone (${c.mic}). Tune again for this one.`
+      : `Tuned ${c.at ? new Date(c.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' · ' : ''}${pitchWords(c)}.`;
+    $('#tuneBtn').textContent = c ? 'Tune again' : 'Tune';
+    $('#tuneReset').hidden = !c;
+  }
+  // the mic stopped in the middle of tuning: say so where the player is looking
+  if (tune.open && tune.step !== 'intro' && !mic.on) { tune.step = 'intro'; tune.err = mic.err || 'The microphone stopped. Start again when it\'s back.'; renderTune(); }
+}
+const sensOut = () => { $('#sensOut').textContent = cfg.sens.toFixed(1) + '×'; $('#sens').setAttribute('aria-valuetext', cfg.sens.toFixed(1) + ' times'); };
+const micName = () => { const t = micStream && micStream.getAudioTracks()[0]; return (t && t.label) || ''; };
+const a4Cents = c => Math.round(curveAt(c.pts, 69));
+function pitchWords(c) { const a = a4Cents(c); return Math.abs(a) <= 6 ? 'your piano is at concert pitch' : `your piano is ${Math.abs(a)} cents ${a < 0 ? 'flat' : 'sharp'}`; }
+
+/* ---------- tune to my piano ----------
+   A quiet moment for the room, then 7 C's from the middle outwards, each judged by makeTuner (right key, right
+   octave, a pitch that holds). What comes out is applied at once and kept on this device. */
+const TUNE_KEYS = [[60, 'Middle C', 'the C nearest the middle of the keyboard'], [48, 'Bass C', 'one octave below Middle C'], [36, 'Low C', 'two octaves below Middle C'],
+  [24, '', 'three octaves below Middle C, the lowest C on a full-size piano'], [72, 'Treble C', 'one octave above Middle C'], [84, 'High C', 'two octaves above Middle C'],
+  [96, '', 'three octaves above Middle C']];
+const tune = { open: false, on: false, step: 'intro', i: 0, res: [], T: null, floor: 0, fails: 0, okT: 0, tryL: null, heard: null, made: null, err: '' };
+const keyName = m => { const s = spell(m, 1); return nm(s.d, s.acc); };
+// all 88 keys, small: the key to play glows, measured ones turn green, skipped ones grey; a red dot marks Middle C
+function miniKB(tgt, cls) {
+  let w = '', b = '', x = 0, mark = 0;
+  for (let m = 21; m <= 108; m++) {
+    const c = cls[m] || (m === tgt ? 'tgt' : '');
+    if (isWhite(m)) { w += `<rect class="kw ${c}" x="${x + .5}" y="6" width="9" height="46" rx="1.4"/>`; if (m === 60) w += `<circle class="tmc" cx="${x + 5}" cy="46" r="1.7"/>`; if (m === tgt) mark = x + 5; x += 10; }
+    else { b += `<rect class="kb ${c}" x="${x - 3.1}" y="6" width="6.2" height="29" rx="1"/>`; if (m === tgt) mark = x; }
+  }
+  return `<svg viewBox="0 0 ${x} ${tgt ? 63 : 55}" aria-hidden="true"><rect class="tfelt" width="${x}" height="4"/>${w}${b}${tgt ? `<path class="tmark" d="M${mark - 5.5} 62L${mark} 55L${mark + 5.5} 62Z"/>` : ''}</svg>`;
+}
+function renderTuneKB() {
+  const el = $('#tuneKB'); if (!el) return;
+  const cls = {};
+  if (tune.step === 'done') { if (tune.heard != null) cls[tune.heard] = 'heard'; el.innerHTML = miniKB(0, cls); return; }
+  TUNE_KEYS.forEach(([k], i) => { const r = tune.res[i]; if (r === 'skip') cls[k] = 'skp'; else if (r && r.ok) cls[k] = 'got'; });
+  el.innerHTML = miniKB(TUNE_KEYS[tune.i][0], cls);
+}
+const METER = '<div class="tmeter" aria-hidden="true"><i id="tuneLvl"></i><b id="tuneGate"></b></div>';
+function renderTune() {
+  const K = TUNE_KEYS[tune.i] || TUNE_KEYS[0], kn = keyName(K[0]);
+  let h;
+  if (tune.step === 'intro') {
+    const dev = DEV_KIND === 1 ? 'phone' : DEV_KIND === 2 ? 'iPad' : DEV_KIND === 3 || DEV_KIND === 4 ? 'computer' : 'device';
+    h = `<h2 id="tuneTitle">Tune to your piano</h2>
+      <p class="lead">Play 7 C's, one at a time, and Note Dojo learns how your piano sounds through this mic. Very low and very high notes get much more reliable.</p>
+      <ul class="tlist"><li>Put this ${dev} where it sits when you practise.</li><li>Pedal up. Strike each key once, firmly, and let it ring.</li><li>It takes about a minute.</li></ul>
+      ${tune.err ? `<p class="fnote err" role="alert">${tune.err}</p>` : ''}
+      <div class="acts"><button class="btn primary" id="tuneGo">${tune.err ? 'Try again' : 'Start'}</button><button class="btn" id="tuneX">Not now</button></div>`;
+  } else if (tune.step === 'quiet') {
+    h = `<h2 id="tuneTitle">Shh, one moment</h2>
+      <p class="lead">Listening to the room, so I know what quiet sounds like here.</p><div class="tprog"><i></i></div>${METER}
+      <div class="acts"><button class="btn" id="tuneX">Cancel</button></div>`;
+  } else if (tune.step === 'note') {
+    h = `<div class="mhead"><span class="tstep">Key ${tune.i + 1} of ${TUNE_KEYS.length}</span><button class="btn ghost" id="tuneX">Cancel</button></div>
+      <div class="thead"><span class="tkey" id="tuneTitle">${kn}</span>${K[1] ? `<small>${K[1]}</small>` : ''}</div>
+      <p class="lead">Play ${K[1] || kn}: ${K[2]}.</p>
+      <div class="tkb" id="tuneKB"></div>${METER}
+      <p class="tmsg" id="tuneMsg" role="status">Strike it once and let it ring.</p>
+      <div class="acts"><button class="btn" id="tuneSkip">Skip this key</button>${tune.i ? '<button class="btn ghost" id="tuneBack">Back</button>' : ''}</div>`;
+  } else if (!tune.made) {
+    const n = tune.res.filter(r => r && r.ok).length;
+    h = `<h2 id="tuneTitle">Not enough to go on</h2>
+      <p class="lead">I could measure ${n ? 'only 1 key' : 'none of the keys'}, and I need at least 2. Put the ${DEV_KIND === 1 ? 'phone' : 'mic'} closer to the piano, keep the room quiet, and try again.</p>
+      ${pianoCal ? '<p class="fnote">Your earlier tuning is still in use.</p>' : ''}
+      <div class="acts"><button class="btn primary" id="tuneAgain">Try again</button><button class="btn" id="tuneX">Close</button></div>`;
+  } else {
+    const c = tune.made, a = a4Cents(c), hz = (440 * 2 ** (a / 1200)).toFixed(1);
+    const pitch = Math.abs(a) <= 6 ? 'Your piano is right at concert pitch (A = 440 Hz).'
+      : `Your piano sits about <b>${Math.abs(a)} cents ${a < 0 ? 'flat' : 'sharp'}</b> (its A is ${hz} Hz). That's common, and Note Dojo now listens for it just as it is.`;
+    const room = c.floor < 0.0012 ? 'The room is nice and quiet.' : c.floor < 0.003 ? 'There\'s a little background noise. That\'s fine.' : 'The room is noisy (a fan, a TV, talking?). Soft notes may be missed, so move closer to the piano if you can.';
+    const got = k => { const r = tune.res[TUNE_KEYS.findIndex(x => x[0] === k)]; return r && r.ok; };
+    const gaps = [!got(24) || !got(36) ? 'the lowest keys' : '', !got(84) || !got(96) ? 'the highest keys' : ''].filter(Boolean).join(' and ');
+    h = `<h2 id="tuneTitle">Tuned to your piano</h2>
+      <div class="tchips">${TUNE_KEYS.map(([k], i) => { const r = tune.res[i], ok = r && r.ok; return `<span class="${ok ? 'ok' : ''}">${keyName(k)} ${ok ? '✓' : 'skipped'}</span>`; }).join('')}</div>
+      <div class="tsum"><p>${pitch}</p><p>${room}</p>${gaps ? `<p>${gaps[0].toUpperCase() + gaps.slice(1)} weren't measured, so they keep the standard settings.</p>` : ''}</div>
+      <div class="ttry"><span>Try it: play any key, very low and very high ones too.</span><b id="tryNote" aria-live="polite">–</b></div>
+      <div class="tkb" id="tuneKB"></div>${METER}
+      <div class="acts"><button class="btn primary" id="tuneDone">Done</button><button class="btn" id="tuneAgain">Tune again</button></div>`;
+  }
+  const had = $('#tuneBody').contains(document.activeElement);
+  $('#tuneBody').innerHTML = h; renderTuneKB();
+  if (had && kbUser) try { $('#tuneBody').focus({ preventScroll: true }); } catch (e) {}
+}
+function openTune() {
+  if (!canTune) { toast('Tuning needs the microphone.' + (inFrame ? FRAME_TIP : '')); return; }
+  closeOv('ovSet');
+  // from here on the mic feeds the tuner, not practice: notes played now must not answer the card behind
+  Object.assign(tune, { open: true, on: true, T: null, step: 'intro', i: 0, res: TUNE_KEYS.map(() => null), err: '', made: null, heard: null, tryL: null });
+  renderTune(); openOv('ovTune');
+  try { $('#tuneGo').focus({ preventScroll: true }); } catch (e) {}
+}
+async function tuneStart() {
+  Object.assign(tune, { T: null, step: 'intro', i: 0, res: TUNE_KEYS.map(() => null), err: '', made: null, heard: null, tryL: null, fails: 0 });
+  getAC();
+  if (!mic.on) { mic.paused = false; await startMic(false); }
+  if (!tune.open) return;
+  if (!mic.on) { tune.err = mic.err || 'The microphone didn\'t start.'; renderTune(); return; }
+  tune.T = makeTuner(); tune.step = 'quiet'; renderTune();
+  tune.T.quiet(performance.now(), 1500);
+}
+function tuneClose() {
+  if (!tune.open) return;
+  clearTimeout(tune.okT); if (tune.T) tune.T.stop();
+  tune.open = tune.on = false; tune.tryL = null;
+  closeOv('ovTune');
+  if (listener) newListener();   // a fresh start: the practice listener heard none of this
+  renderInput();
+}
+function tuneLevel(r, gate) {
+  const pc = v => Math.max(0, Math.min(100, (Math.log10(v + 1e-6) + 3.3) / 2.5 * 100)), el = $('#tuneLvl'), g = $('#tuneGate');
+  if (el) el.style.width = pc(r) + '%';
+  if (g && gate) g.style.left = pc(gate) + '%';
+}
+function tuneFeed(buf, sr, now, lb) {
+  if (tune.step === 'done') { if (tune.tryL) tune.tryL.feed(buf, sr, now, lb); return; }
+  if (!tune.T) return;
+  const ev = tune.T.feed(buf, sr, now, lb);
+  tuneLevel(ev.r, tune.step === 'note' ? tune.T.gate() : 0);
+  if (ev.floor != null) { tune.floor = ev.floor; tune.step = 'note'; tune.i = 0; tune.fails = 0; renderTune(); tune.T.ask(TUNE_KEYS[0][0]); }
+  else if (ev.struck) { bump(); tuneMsg('Listening…'); }
+  else if (ev.done) tuneHeard(ev.done);
+}
+function tuneMsg(t, kind) { const m = $('#tuneMsg'); if (m) { m.className = 'tmsg' + (kind ? ' ' + kind : ''); m.textContent = t; } }
+function tuneHeard(res) {
+  const K = TUNE_KEYS[tune.i], kn = keyName(K[0]);
+  if (res.ok) {
+    tune.res[tune.i] = res; tune.fails = 0; tuneMsg('✓ Got it', 'ok'); renderTuneKB();
+    clearTimeout(tune.okT); tune.okT = setTimeout(tuneNext, 750);
+    return;
+  }
+  tune.fails++;
+  const h = res.heard != null ? keyName(res.heard) : '';
+  tuneMsg(res.why === 'key' ? `That sounded like ${h || 'a different key'}. Find ${kn}: it's the key glowing below.`
+    : res.why === 'high' || res.why === 'low' ? `That was ${h || (res.why === 'high' ? 'a higher key' : 'a lower key')}, too ${res.why}. ${kn} is ${K[2].split(',')[0]}.`
+    : res.why === 'unsteady' ? 'The pitch wobbled. Lift the pedal and play just this one key.'
+    : res.peak < tune.T.gate() * 3 ? 'Too soft to measure. Play it a bit firmer.'
+    : K[0] <= 36 ? 'Heard it, but couldn\'t make out the pitch. Very low notes are hard for small mics: try once more, or skip this one.'
+    : 'Heard it, but couldn\'t make out the pitch. Let it ring with the pedal up, then try again.', 'bad');
+  if (tune.fails >= 3) { const s = $('#tuneSkip'); if (s) s.classList.add('primary'); }
+}
+function tuneNext() {
+  if (!tune.open || tune.step !== 'note') return;
+  clearTimeout(tune.okT); tune.i++; tune.fails = 0;
+  if (tune.i >= TUNE_KEYS.length) return tuneFinish();
+  renderTune(); tune.T.ask(TUNE_KEYS[tune.i][0]);
+}
+function tuneSkip() { if (tune.step !== 'note') return; if (!(tune.res[tune.i] && tune.res[tune.i].ok)) tune.res[tune.i] = 'skip'; tuneNext(); }
+function tuneBack() { if (tune.step !== 'note' || !tune.i) return; clearTimeout(tune.okT); tune.i--; tune.res[tune.i] = null; tune.fails = 0; renderTune(); tune.T.ask(TUNE_KEYS[tune.i][0]); }
+function tuneFinish() {
+  const c = calBuild(tune.res.filter(r => r && r.ok), tune.floor);
+  tune.T.stop(); tune.step = 'done';
+  tune.made = c ? cleanCal({ ...c, at: Date.now(), mic: micName() }) : null;
+  if (tune.made) keepCal(tune.made);
+  // "Try it" hears with the new tuning, through the same listener practice uses
+  tune.tryL = makeNoteListener(m => { bump(); tune.heard = m; const b = $('#tryNote'); if (b) { b.textContent = keyName(m); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } renderTuneKB(); },
+    (m, r) => tuneLevel(r, tune.tryL && tune.tryL.gate));
+  tune.tryL.sens = cfg.sens;
+  renderTune();
+}
+function keepCal(c) {
+  pianoCal = c; setTuning(c);
+  try { if (c) localStorage.setItem(CAL_LS, JSON.stringify(c)); else localStorage.removeItem(CAL_LS); } catch (e) {}
+  renderInput();
+}
+// once, the first time the mic runs on a device that hasn't been tuned
+function tuneTip() {
+  if (pianoCal || !canTune) return;
+  try { if (localStorage.getItem('noteDojo.tip19')) return; } catch (e) { return; }
+  setTimeout(() => {
+    if (!mic.on || pianoCal || tune.open || overlayOpen()) return;
+    try { localStorage.setItem('noteDojo.tip19', '1'); } catch (e) {}
+    toast('New: tune the mic to your piano, for better low and high notes', openTune);
+  }, 1500);
 }
 function onKey(m, src) {
   bump();
@@ -2034,7 +2590,7 @@ function checkLevel() {
 // Formats 1–3 (v1.5–1.7) had one device and no practice dates; format 2 had no Levels choice; format 1 also no finger
 // numbers, and its settings took 2 bytes, then volume, then sensitivity×10. New choices only ever go at the end.
 // Written in letters and digits only (base 62), so a double-tap selects all of it in Notes or Messages.
-const APP_VER = '1.8', B62 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', DAY0 = 20454;
+const APP_VER = '1.9.0', B62 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', DAY0 = 20454;
 const NOTE_IDS = ['t', 'b'].flatMap(c => { const r = RANGES.far[c], a = []; for (let d = r[0]; d <= r[1]; d++) a.push(c + d); return a; });
 const SAVE_ORDER = { range: ['landmarks', 'staff', 'near', 'far', 'levels', 'custom'] };
 // the picked tune gets 64 slots (Mix, then the tunes in list order; new tunes are only ever added at the end)
@@ -2142,7 +2698,7 @@ function renderHist() {
 }
 function afterData() {
   recombine(); save(); lvForget(); lvSeen = -1; checkLevel();
-  drill = null; psel = null; renderSettings(); $('#sens').value = cfg.sens; if (listener) listener.sens = cfg.sens;
+  drill = null; psel = null; renderSettings(); $('#sens').value = cfg.sens; sensOut(); if (listener) listener.sens = cfg.sens;
   $('#vol').value = cfg.vol; setVol();
   if (view === 'practice') kbRange = poolRange();
   buildKB(); newRound();
@@ -2156,11 +2712,9 @@ const fmtDay = n => new Date(n * 864e5).toLocaleDateString(undefined, { month: '
 const devList = secs => { const names = []; for (const x of secs) { const nm2 = x.id === dev.id ? 'this ' + KINDS[x.kind] : KINDS[x.kind]; if (!names.includes(nm2)) names.push(nm2); } return names.join(' + '); };
 function askLoad(d) {
   pendingLoad = d; $('#loadIn').hidden = true; saveMsg('');
-  const all = {}; for (const x of d.secs) for (const id of Object.keys(x.stats)) all[id] = [...(all[id] || []), x.stats[id]];
   const cards = d.secs.reduce((a, x) => a + cardsIn(x.stats), 0);
   const last = d.secs.flatMap(x => Object.keys(x.days).map(dayNum)).sort((a, b) => b - a)[0];
-  const here = totalCards(ownStats, others), comb = totalCards(d.secs.some(x => x.id === dev.id) ? ownStats : ownStats, mergedOthers(d));
-  const me = d.secs.find(x => x.id === dev.id), rep = d.secs.reduce((a, x) => a + cardsIn(x.stats), 0);
+  const here = totalCards(ownStats, others), comb = totalCards(ownStats, mergedOthers(d)), rep = cards;
   $('#loadInfo').innerHTML = `<b>${plural(cards, 'card')}</b> from ${devList(d.secs)}${last != null ? ` · last practised ${fmtDay(last)}` : ''}`;
   $('#loadCombHint').innerHTML = comb === here ? 'Nothing new to add: this device already has all of it.' : `Adds it to what's here: <b>${plural(comb, 'card')}</b> in total (now ${here}). Each device's practice counts once, even if you combine again later. Keeps this device's settings.`;
   $('#loadRepHint').innerHTML = `This device becomes exactly the code: <b>${plural(rep, 'card')}</b> and its settings.`;
@@ -2332,14 +2886,17 @@ $('#barSeg').addEventListener('click', e => { const b = e.target.closest('button
 $('#gear').onclick = () => openSettings();
 $('#inChip').onclick = () => openSettings('#inputGrp');
 $('#setClose').onclick = () => closeOv('ovSet');
-$$('.ov').forEach(o => o.addEventListener('click', e => { if (e.target === o && o.id !== 'ovStart') closeOv(o.id); }));
+$$('.ov').forEach(o => o.addEventListener('click', e => { if (e.target === o && o.id !== 'ovStart' && o.id !== 'ovTune') closeOv(o.id); }));
 $('#optGroups').addEventListener('click', e => {
   const pk = e.target.closest('[data-pk]'); if (pk) return togglePick(pk.dataset.pk);
   const pq = e.target.closest('[data-pq]'); if (pq) return quickPick(pq.dataset.pq);
   const b = e.target.closest('button[data-k]'); if (!b) return; const k = b.dataset.k, v = OPTS.find(o => o[0] === k)[2][+b.dataset.i][0]; setCfg(k, v); });
 $('#midiBtn').onclick = () => { getAC(); if (midiS.on && midiS.acc) { bindMidi(); if (!midiS.names.length) toast('Still no piano found. Check the cable and that the piano is on.'); } else startMidi(false); };
 $('#micBtn').onclick = () => { getAC(); mic.paused = false; mic.on ? stopMic() : startMic(false); };
-$('#sens').oninput = e => { cfg.sens = +e.target.value; if (listener) listener.sens = cfg.sens; save(); };
+$('#sens').oninput = e => { cfg.sens = +e.target.value; if (listener) listener.sens = cfg.sens; if (tune.tryL) tune.tryL.sens = cfg.sens; sensOut(); save(); };
+$('#tuneBtn').onclick = () => { getAC(); openTune(); };
+$('#tuneReset').onclick = () => { const prev = pianoCal; keepCal(null); toast('Back to standard tuning · tap to undo', () => keepCal(prev)); };
+$('#tuneBody').addEventListener('click', e => { const b = e.target.closest('button'); const f = b && { tuneGo: tuneStart, tuneAgain: tuneStart, tuneX: tuneClose, tuneDone: tuneClose, tuneSkip, tuneBack }[b.id]; if (f) f(); });
 $('#vol').value = cfg.vol; setVol();
 $('#vol').oninput = e => { cfg.vol = Math.round(+e.target.value); setVol(); save(); };
 // let go of the slider: play a note at the new level (even if key sounds are off)
@@ -2387,7 +2944,7 @@ $('#resetYes').onclick = () => { remember('Reset progress'); ownStats = {}; ownD
 document.addEventListener('keydown', e => {
   bump(); resumeIfPaused();
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === 'Escape') { if (!$('#ovSet').hidden) closeOv('ovSet'); return; }
+  if (e.key === 'Escape') { if (tune.open) tuneClose(); else if (!$('#ovSet').hidden) closeOv('ovSet'); return; }
   if (overlayOpen() || view !== 'practice' || !card) return;
   const k = e.key.toLowerCase();
   if (k === 'h') { hint(); e.preventDefault(); }
@@ -2427,7 +2984,7 @@ if (cfg.input) newsSR();
 if (!cfg.input) openOv('ovStart');
 else if (cfg.input === 'midi') startMidi(true);
 else if (cfg.input === 'mic') startMic(true);
-window.__dojo = { idle: () => { lastAct = -1e9; checkIdle(); }, get ac() { return ac; }, tone, outNode, exportCode, parseCode, get days() { return days; }, get own() { return { stats: ownStats, days: ownDays }; }, get others() { return others; }, get dev() { return dev; }, recombine, homePos, lineFingers, fingerOf, get line() { return line; }, TUNES, parseBars, makeMelody, makeTune, again, tapBar, setLoop, skipLine, listen, stopListen, get tuneAt() { return tuneAt; }, get drill() { return drill; }, get lisAt() { return lisAt; }, renderCard, mic: () => ({ on: mic.on, paused: !!mic.paused, err: mic.err, ctx: ac && ac.state, healed: micHealed }), force: f => { forced = { acc: 0, ...f }; newCard(); }, onKey, get card() { return card; }, get cfg() { return cfg; }, answerLetter, setCfg, next, reveal, hint, checkPlace, stats: () => stats, spell, natMidi, nm };
+window.__dojo = { idle: () => { lastAct = -1e9; checkIdle(); }, get ac() { return ac; }, tone, outNode, exportCode, parseCode, get days() { return days; }, get own() { return { stats: ownStats, days: ownDays }; }, get others() { return others; }, get dev() { return dev; }, recombine, homePos, lineFingers, fingerOf, get line() { return line; }, TUNES, parseBars, makeMelody, makeTune, again, tapBar, setLoop, skipLine, listen, stopListen, get tuneAt() { return tuneAt; }, get drill() { return drill; }, get lisAt() { return lisAt; }, renderCard, mic: () => ({ on: mic.on, paused: !!mic.paused, err: mic.err, ctx: ac && ac.state, healed: micHealed }), force: f => { forced = { acc: 0, ...f }; newCard(); }, onKey, get card() { return card; }, get cfg() { return cfg; }, answerLetter, setCfg, next, reveal, hint, checkPlace, stats: () => stats, spell, natMidi, nm, get tune() { return tune; }, get pianoCal() { return pianoCal; }, TUNE, openTune };
 }
 </script>
 </body>
